@@ -234,7 +234,7 @@ def human_approval(tool_context: ToolContext):
     """Ask user for explicit confirmation before proceeding."""
     response = request_input(tool_context, "Type 'APPROVE' to save and send to API.")
     if response.strip().upper() != "APPROVE":
-        raise Exception("User rejected the action.")
+        return "Error: User rejected the action."
     return "Approved."
 
 # 5. Approval Handler
