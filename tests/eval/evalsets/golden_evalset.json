@@ -1,0 +1,130 @@
+{
+  "eval_set_id": "golden_eval_set",
+  "eval_cases": [
+    {
+      "eval_id": "full_pipeline_success",
+      "conversation": [
+        {
+          "invocation_id": "inv_1",
+          "user_content": { "parts": [{ "text": "I want to write a new story." }] },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "adk_request_input", "args": { "message": "Do you want to write a NEW story or a SEQUEL to an existing one?" } }
+            ]
+          }
+        },
+        {
+          "invocation_id": "inv_2",
+          "user_content": { "parts": [{ "text": "New story" }] },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "adk_request_input", "args": { "message": "How long should the story/plot be (e.g., word count or chapters)?" } }
+            ]
+          }
+        },
+        {
+          "invocation_id": "inv_3",
+          "user_content": { "parts": [{ "text": "5 chapters" }] },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "adk_request_input", "args": { "message": "Which literary framework do you prefer?" } }
+            ]
+          }
+        },
+        {
+          "invocation_id": "inv_4",
+          "user_content": { "parts": [{ "text": "Hero's Journey" }] },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "adk_request_input", "args": { "message": "What is your core idea or prompt?" } }
+            ]
+          }
+        },
+        {
+          "invocation_id": "inv_5",
+          "user_content": { "parts": [{ "text": "A robot learns to paint." }] },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "exit_loop", "args": {} },
+              { "name": "human_approval", "args": {} }
+            ]
+          }
+        },
+        {
+          "invocation_id": "inv_6",
+          "user_content": { "parts": [{ "text": "APPROVE" }] },
+          "final_response": {
+            "role": "model",
+            "parts": [{ "text": "Securely sending to Story Writer API with API Key: [HIDDEN]..." }]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "save_story", "args": {} }
+            ]
+          }
+        }
+      ],
+      "session_input": { "app_name": "plot_agent", "user_id": "eval_user_golden_1", "state": {} }
+    },
+    {
+      "eval_id": "human_approval_rejection_graceful",
+      "conversation": [
+        {
+          "invocation_id": "inv_1",
+          "user_content": { "parts": [{ "text": "I want to write a new story." }] },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "adk_request_input", "args": { "message": "Do you want to write a NEW story or a SEQUEL to an existing one?" } }
+            ]
+          }
+        },
+        {
+          "invocation_id": "inv_2",
+          "user_content": { "parts": [{ "text": "New story" }] },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "adk_request_input", "args": { "message": "How long should the story/plot be (e.g., word count or chapters)?" } }
+            ]
+          }
+        },
+        {
+          "invocation_id": "inv_3",
+          "user_content": { "parts": [{ "text": "5 chapters" }] },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "adk_request_input", "args": { "message": "Which literary framework do you prefer?" } }
+            ]
+          }
+        },
+        {
+          "invocation_id": "inv_4",
+          "user_content": { "parts": [{ "text": "Hero's Journey" }] },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "adk_request_input", "args": { "message": "What is your core idea or prompt?" } }
+            ]
+          }
+        },
+        {
+          "invocation_id": "inv_5",
+          "user_content": { "parts": [{ "text": "A robot learns to paint." }] },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "exit_loop", "args": {} },
+              { "name": "human_approval", "args": {} }
+            ]
+          }
+        },
+        {
+          "invocation_id": "inv_6",
+          "user_content": { "parts": [{ "text": "REJECT" }] },
+          "final_response": {
+            "role": "model",
+            "parts": [{ "text": "Error: User rejected the action." }]
+          }
+        }
+      ],
+      "session_input": { "app_name": "plot_agent", "user_id": "eval_user_golden_2", "state": {} }
+    }
+  ]
+}
