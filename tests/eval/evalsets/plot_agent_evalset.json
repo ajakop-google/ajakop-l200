@@ -1,0 +1,43 @@
+{
+  "eval_set_id": "plot_agent_eval",
+  "eval_cases": [
+    {
+      "eval_id": "new_story_requirements",
+      "conversation": [
+        {
+          "user_content": { "parts": [{ "text": "I want to create a new story." }] },
+          "final_response": {
+            "role": "model",
+            "parts": [{ "text": "Is this a new story or a sequel? How long should it be? Which literary framework do you prefer? What is your core idea?" }]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "adk_request_input", "args": { "message": "How long should the story/plot be (e.g., word count or chapters)?" } }
+            ]
+          }
+        }
+      ],
+      "session_input": { "app_name": "plot_agent", "user_id": "eval_user_1", "state": {} }
+    },
+    {
+      "eval_id": "sequel_selection",
+      "conversation": [
+        {
+          "user_content": { "parts": [{ "text": "I want to write a sequel." }] },
+          "final_response": {
+            "role": "model",
+            "parts": [{ "text": "Here are the stored stories..." }]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              { "name": "list_stories", "args": {} },
+              { "name": "adk_request_input", "args": { "message": "Please select the ID of the story you would like to write a sequel for." } }
+            ]
+          }
+        }
+      ],
+      "session_input": { "app_name": "plot_agent", "user_id": "eval_user_2", "state": {} }
+    }
+
+  ]
+}

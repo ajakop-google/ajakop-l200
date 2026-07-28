@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "tool_trajectory_avg_score": 1.0,
+    "rubric_based_final_response_quality_v1": {
+      "threshold": 0.8,
+
+      "judge_model_options": {
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "rubrics": [
+        {
+          "rubricId": "completeness",
+          "rubricContent": { "textProperty": "The agent must ask for length, framework, and core idea if not provided." }
+        },
+        {
+          "rubricId": "sequel_handling",
+          "rubricContent": { "textProperty": "If user asks for sequel, agent must list stories." }
+        }
+      ]
+    }
+  }
+}
+
+
